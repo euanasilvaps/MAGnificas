@@ -103,23 +103,23 @@ print("\nMAGs únicos:", integrada["MAG_ID"].nunique())
 
 print("\n===== VALIDAÇÃO =====")
 
-# Verificar identificadores duplicados
+# Verifica identificadores duplicados
 print(
     "MAGs duplicados:",
     integrada["MAG_ID"].duplicated().sum()
 )
 
-# Verificar quantidade de MAGs
+# Verifica quantidade de MAGs
 print(
     "Total de MAGs:",
     integrada["MAG_ID"].nunique()
 )
 
-# Verificar valores ausentes
+# Verifica valores ausentes
 print("\nValores ausentes por coluna:")
 print(integrada.isnull().sum())
 
-# Verificar colunas totalmente vazias
+# Verifica colunas totalmente vazias
 print("\nColunas totalmente vazias:")
 print(integrada.columns[integrada.isnull().all()].tolist())
 
@@ -127,22 +127,22 @@ print(integrada.columns[integrada.isnull().all()].tolist())
 
 print("\n===== VALIDAÇÃO =====")
 
-# Verificar identificadores duplicados
+# Verifica identificadores duplicados
 print(
     "MAGs duplicados:",
     integrada["MAG_ID"].duplicated().sum()
 )
 
-# Verificar quantidade de MAGs
+# Verifica quantidade de MAGs
 print(
     "Total de MAGs:",
     integrada["MAG_ID"].nunique()
 )
 
-# Verificar valores ausentes
+# Verifica valores ausentes
 print("\nValores ausentes por coluna:")
 print(integrada.isnull().sum())
 
-# Verificar colunas totalmente vazias
+# Verifica colunas totalmente vazias
 print("\nColunas totalmente vazias:")
 print(integrada.columns[integrada.isnull().all()].tolist())
