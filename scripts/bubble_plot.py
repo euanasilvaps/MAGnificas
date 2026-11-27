@@ -40,7 +40,7 @@ df = pd.read_excel(args.quality, sheet_name="All samples").iloc[:, :12]
 print(df.shape)
 
 
-colunas_num = ["Completeness", "Contamination", "GC", "N_contigs", "Size"]
+colunas_num = ["Completeness", "Contamination", "N_contigs", "Size"]
 for col in colunas_num:
     df[col] = pd.to_numeric(df[col], errors= "coerce")
 df["Size_Mb"] = df["Size"]/ 1e6
