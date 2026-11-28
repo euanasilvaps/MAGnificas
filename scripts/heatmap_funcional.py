@@ -23,7 +23,7 @@ parser = argparse.ArgumentParser(description="Script para gerar heatmaps de pres
 # 2. Diz ao parser quais argumentos ele deve esperar (um add_argument por argumento).
 parser.add_argument("--annotations", "-a", required=True, help="arquivo em formato tsv que contem as anotacoes proveniente do DRAM")
 parser.add_argument("--taxonomy", "-t", required=True, help="arquivo em formato tsv que contem as informacoes de genero com as colunas obrigatorias MAG_ID: com o ID da MAG e genus: com o genero da MAG")
-parser.add_argument("--output", "-o", default = "." , help="caminho da pasta de saida")
+parser.add_argument("--output", "-o", default = "." , help="caminho da pasta de saida. Padrao: pasta atual")
 
 # 3. Le o que foi digitado no terminal, confere os obrigatorios e guarda tudo em "args".
 args = parser.parse_args()

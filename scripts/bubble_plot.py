@@ -21,8 +21,8 @@ import argparse
 parser = argparse.ArgumentParser(description="Script para gerar um bubbleplot de qualidade das MAGs")
 
 # 2. Diz ao parser quais argumentos ele deve esperar (um add_argument por argumento).
-parser.add_argument("--quality", "-q", required=True, help="arquivo em formato xlsx que contem as metricas de qualidade das MAGs. Colunas obrigatorias")
-parser.add_argument("--output", "-o", default = "." , help="caminho da pasta de saida")
+parser.add_argument("--quality", "-q", required=True, help="arquivo em formato xlsx que contem as metricas de qualidade das MAGs (dados na primeira aba). Colunas obrigatorias: Completeness, Contamination, N_contigs, Size")
+parser.add_argument("--output", "-o", default = "." , help="caminho da pasta de saida. Padrao: pasta atual")
 
 # 3. Le o que foi digitado no terminal, confere os obrigatorios e guarda tudo em "args".
 args = parser.parse_args()
@@ -35,12 +35,12 @@ os.makedirs(pasta_saida, exist_ok=True)
 ###################################################################################################################
 
 # 1. Carregando e filtrando os dados (MAGs HQ)
-df = pd.read_excel(args.quality, sheet_name="All samples").iloc[:, :12]
+colunas_num = ["Completeness", "Contamination", "N_contigs", "Size"]
+df = pd.read_excel(args.quality, usecols = colunas_num)
 
 print(df.shape)
 
 
-colunas_num = ["Completeness", "Contamination", "N_contigs", "Size"]
 for col in colunas_num:
     df[col] = pd.to_numeric(df[col], errors= "coerce")
 df["Size_Mb"] = df["Size"]/ 1e6
